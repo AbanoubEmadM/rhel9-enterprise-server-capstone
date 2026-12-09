@@ -1,0 +1,2 @@
+# Allow members of the developers group to check status and restart httpd without a password
+%developers ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart httpd, /usr/bin/systemctl status httpd

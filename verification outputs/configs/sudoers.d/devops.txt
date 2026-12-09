@@ -1,0 +1,2 @@
+# Allow members of the devops group full administrative privileges
+%devops ALL=(ALL:ALL) ALL
