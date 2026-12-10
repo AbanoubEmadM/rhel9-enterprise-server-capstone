@@ -78,8 +78,8 @@ Stored in `./configs/hosts` and applied to `/etc/hosts`:
  Static hostname: rhel-server01.corp.local
        Icon name: computer-vm
          Chassis: vm 🖴
-      Machine ID: b3ef4285f32d4bf5ab38243ea634b4c6
-         Boot ID: fe443128fa7742f2b20736576d1cc246
+      Machine ID: b3ef4285fx2d4bf5ab38243ea634b4c6
+         Boot ID: fe4431a8fa7742f2b20736576d1cc246
   Virtualization: vmware
 Operating System: Red Hat Enterprise Linux 9.2 (Plow)     
      CPE OS Name: cpe:/o:redhat:enterprise_linux:9::baseos
@@ -87,7 +87,7 @@ Operating System: Red Hat Enterprise Linux 9.2 (Plow)
     Architecture: x86-64
  Hardware Vendor: VMware, Inc.
   Hardware Model: VMware20,1
-Firmware Version: VMW201.00V.25600138.B64.2607151225
+Firmware Version: VMW201.00V.25600c38.B64.2607151225
 ```
 
 ### 2. NetworkManager Profiles & Interface Addressing (`nmcli` & `ip -br a`)
