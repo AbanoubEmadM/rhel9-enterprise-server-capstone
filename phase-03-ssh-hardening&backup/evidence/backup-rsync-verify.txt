@@ -1,0 +1,24 @@
+=== Staged Archive Contents (tar -ztvf) ===
+drwx------ root/root         0 2026-12-11 12:00 etc/ssh/sshd_config.d/
+-rw------- root/root       719 2023-01-16 09:14 etc/ssh/sshd_config.d/50-redhat.conf
+-rw-r--r-- root/root        88 2026-12-11 12:00 etc/ssh/sshd_config.d/10-hardening.conf
+
+=== Remote Archive & Checksum Validation ===
+[alice@rhel-server01 archives]$ ls -lh /var/backups/remote-sim/archives
+total 8.0K
+-rw-r--r--. 1 alice devops 683 Dec 12 18:08 backup-2026-12-12_18-08-14.tar.gz
+-rw-r--r--. 1 alice devops 100 Dec 12 18:11 checksum.sha256
+[alice@rhel-server01 archives]$ sha256sum -c checksum.sha256
+backup-2026-12-12_18-08-14.tar.gz: OK
+
+=== 1:1 Mirror Parity Check (diff -rq) ===
+[alice@rhel-server01 ~]$ diff -rq /opt/corp-app /var/backups/remote-sim/mirror
+[alice@rhel-server01 ~]$ echo "Exit status: $?"
+Exit status: 0
+
+=== Differential Sync Idempotency Check (rsync -avzn --delete) ===
+[alice@rhel-server01 ~]$ rsync -avzn --delete /opt/corp-app/ alice@10.10.10.10:/var/backups/remote-sim/mirror/
+sending incremental file list
+
+sent 92 bytes  received 19 bytes  222.00 bytes/sec
+total size is 48  speedup is 0.43 (DRY RUN)

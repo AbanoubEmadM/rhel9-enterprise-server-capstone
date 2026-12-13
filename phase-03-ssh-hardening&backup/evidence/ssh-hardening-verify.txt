@@ -1,0 +1,15 @@
+=== Effective sshd Policy (sudo sshd -T) ===
+maxauthtries 3
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+
+=== User .ssh Permissions & SELinux Contexts ===
+drwx------. 2 alice devops     unconfined_u:object_r:ssh_home_t:s0 61 Dec 11 12:05 /home/alice/.ssh
+-rw-------. 1 alice devops     unconfined_u:object_r:ssh_home_t:s0 98 Dec 11 12:05 /home/alice/.ssh/authorized_keys
+drwx------. 2 bob   developers unconfined_u:object_r:ssh_home_t:s0 61 Dec 11 12:25 /home/bob/.ssh
+-rw-------. 1 bob   developers unconfined_u:object_r:ssh_home_t:s0 98 Dec 11 12:25 /home/bob/.ssh/authorized_keys
+
+=== Negative Security Test (Root Login Rejected) ===
+[alice@rhel-server01 ~]$ ssh -o BatchMode=yes root@10.10.10.10
+root@10.10.10.10: Permission denied (publickey).
