@@ -8,7 +8,7 @@ An end-to-end Red Hat Enterprise Linux (RHEL 9) systems administration lab built
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | [Identity, RBAC & Collaborative Storage](./phase-01-rbac-permissions) | `useradd`, `groupadd`, `chage`, `chmod`/`chown` (SGID + Sticky Bit), `visudo` (`/etc/sudoers.d/`) | Completed |
 | **Phase 2** | [Network Configuration & Host Resolution](./phase-02-networking) | `nmcli`, `hostnamectl`, `/etc/hosts`, `ip`, `ss` | Completed |
-| **Phase 3** | OpenSSH Hardening & Backup Pipeline | `ssh-keygen`, `/etc/ssh/sshd_config`, `tar`, `rsync` | Planned |
+| **Phase 3** | OpenSSH Hardening & Backup Pipeline(./phase-03-ssh-hardening&backup) | `ssh-keygen`, `/etc/ssh/sshd_config`, `tar`, `rsync` | Completed |
 | **Phase 4** | Service Management, Process Tuning & Log Auditing | `dnf`, `systemctl`, `nice`/`renice`, `journalctl`, `grep`/`awk` | Planned |
 
 ## Environment
