@@ -1,0 +1,1 @@
+bob ALL=(root) /usr/bin/systemctl restart httpd, /usr/bin/systemctl relaod httpd, /usr/bin/systemctl status httpd
