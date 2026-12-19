@@ -10,7 +10,6 @@ This capstone project demonstrates end-to-end Linux systems administration on **
 
 | Layer | Component | Specification / Standard Path | Operational Role |
 | :--- | :--- | :--- | :--- |
-<<<<<<< HEAD
 | **Operating System** | `rhel-server01` | Red Hat Enterprise Linux 9.x | Primary application, web, and backup host |
 | **External Interface** | `ens160` | DHCP / NAT (`public` firewall zone) | Outbound package management (`dnf`) & external access |
 | **Internal Interface** | `ens224` | `10.10.10.10/24` (`internal` firewall zone) | Isolated internal management, web, and backup transport |
@@ -21,12 +20,6 @@ This capstone project demonstrates end-to-end Linux systems administration on **
 | **Backup Automation** | `backup-pipeline.sh` | `/usr/local/sbin/backup-pipeline.sh` | Compressed `tar` + `sha256sum` + `rsync --delete` pipeline |
 | **Backup Storage** | Staging & Target | `/var/backups/local-staging/` & `/var/backups/remote-sim/` | Immutable `.tar.gz` archives & 1:1 live directory mirror |
 | **Application & Web** | `httpd` & App Dir | `/var/www/html/` & `/opt/corp-app/` | Internal Apache HTTP service & live app configuration root |
-=======
-| **Phase 1** | [Identity, RBAC & Collaborative Storage](./phase-01-rbac-permissions) | `useradd`, `groupadd`, `chage`, `chmod`/`chown` (SGID + Sticky Bit), `visudo` (`/etc/sudoers.d/`) | Completed |
-| **Phase 2** | [Network Configuration & Host Resolution](./phase-02-networking) | `nmcli`, `hostnamectl`, `/etc/hosts`, `ip`, `ss` | Completed |
-| **Phase 3** | [OpenSSH Hardening & Backup Pipeline](./phase-03-ssh-hardening&backup) | `ssh-keygen`, `/etc/ssh/sshd_config`, `tar`, `rsync` | Completed |
-| **Phase 4** | Service Management, Process Tuning & Log Auditing | `dnf`, `systemctl`, `nice`/`renice`, `journalctl`, `grep`/`awk` | Planned |
->>>>>>> fe83baa23da19f7f7d4f5703d3d749ea2f5067c8
 
 ---
 
